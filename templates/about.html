@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - My Todo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .navbar {
+            background-color: #333;
+            padding: 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .nav-list {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            justify-content: flex-start;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .nav-item a {
+            color: white;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+        .nav-item a:hover {
+            color: #4CAF50;
+        }
+        .about-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            font-family: Arial, sans-serif;
+        }
+        .about-container h1 {
+            color: #333;
+            margin-bottom: 1.5rem;
+            font-size: 2.5rem;
+        }
+        .about-container p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        .features-list {
+            margin: 1.5rem 0;
+            padding-left: 1.5rem;
+        }
+        .features-list li {
+            margin-bottom: 0.5rem;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <ul class="nav-list">
+            <li class="nav-item" style="font-size: 1.5rem; font-weight: bold; margin-right: auto;"><a href="/">ToDo</a></li>
+            <li class="nav-item"><a href="/">Home</a></li>
+            <li class="nav-item"><a href="/about">About</a></li>
+            <li class="nav-item"><a href="/contact">Contact</a></li>
+        </ul>
+    </nav>
+    <div class="about-container">
+            <h1 style="animation: fadeIn 1s;">About Todo App</h1>
+            <p style="animation: fadeInUp 1s;">Welcome to our Todo App! This is a simple yet powerful task management application designed to help you stay organized and productive.</p>
+            <p style="animation: fadeInUp 1.2s;">Built with Flask and SQLite, this application provides a reliable and efficient way to manage your daily tasks.</p>
+            <h2 style="animation: fadeInUp 1.4s;">Key Features:</h2>
+            <ul class="features-list" style="animation: fadeInUp 1.6s;">
+                <li>Quick and easy task creation</li>
+                <li>Edit existing tasks</li>
+                <li>Delete completed tasks</li>
+                <li>Clean and intuitive interface</li>
+                <li>Responsive design for all devices</li>
+                <li>Enter key support for quick task addition</li>
+            </ul>
+            <p style="animation: fadeInUp 1.8s;">This project was created as a demonstration of Flask web development capabilities, incorporating modern design principles and user-friendly features.</p>
+        </div>
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                document.querySelectorAll('.about-container').forEach(function(el) {
+                    el.style.opacity = 0;
+                    setTimeout(function() {
+                        el.style.transition = 'opacity 1s';
+                        el.style.opacity = 1;
+                    }, 100);
+                });
+            });
+        </script>
+        <style>
+            @keyframes fadeIn {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+            @keyframes fadeInUp {
+                from { opacity: 0; transform: translateY(30px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            .about-container {
+                box-shadow: 0 4px 24px rgba(76,175,80,0.15);
+                transition: box-shadow 0.3s;
+            }
+            .about-container:hover {
+                box-shadow: 0 8px 32px rgba(76,175,80,0.25);
+            }
+            .about-container h1, .about-container h2 {
+                color: #4CAF50;
+            }
+            .about-container p, .features-list li {
+                color: #333;
+            }
+        </style>
+</body>
+</html>

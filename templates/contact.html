@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Contact{% endblock title %}
+{% block body %}
+<div class="contact-section" style="max-width:400px;margin:2rem auto;padding:2rem;background:#fff;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,0.1);animation: fadeIn 1s;">
+    <h2>Contact Me</h2>
+    <p><strong>Name:</strong> {{ contact.name }}</p>
+    <p><strong>Year:</strong> {{ contact.year }}</p>
+    <p><strong>College:</strong> {{ contact.college }}</p>
+    <p><strong>Phone:</strong> <a href="tel:{{ contact.phone }}">{{ contact.phone }}</a></p>
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.contact-section').forEach(function(el) {
+            el.style.opacity = 0;
+            setTimeout(function() {
+                el.style.transition = 'opacity 1s';
+                el.style.opacity = 1;
+            }, 100);
+        });
+    });
+</script>
+<style>
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    .contact-section {
+        box-shadow: 0 4px 24px rgba(76,175,80,0.15);
+        transition: box-shadow 0.3s;
+    }
+    .contact-section:hover {
+        box-shadow: 0 8px 32px rgba(76,175,80,0.25);
+    }
+    .contact-section h2 {
+        color: #4CAF50;
+        margin-bottom: 1rem;
+    }
+    .contact-section p {
+        font-size: 1.1rem;
+        color: #333;
+        margin-bottom: 0.5rem;
+    }
+    .contact-section a {
+        color: #3498db;
+        text-decoration: none;
+    }
+    .contact-section a:hover {
+        text-decoration: underline;
+    }
+</style>
+{% endblock body %}
